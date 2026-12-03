@@ -46,6 +46,10 @@ export function SectionHeading({ title, accent }: SectionHeadingProps) {
                 {title}
             </h2>
             <span className="font-hand text-primary text-2xl leading-none">{accent}</span>
+            <span
+                aria-hidden
+                className="bg-border/50 hidden h-px flex-1 self-center sm:block"
+            />
         </div>
     );
 }

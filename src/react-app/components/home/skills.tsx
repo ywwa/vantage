@@ -11,13 +11,24 @@ export default function Skills() {
                 accent="a few favorites"
             />
 
-            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {home.skills.map((skill) => (
-                    <Skill
-                        key={skill}
-                        icon={techIcons[skill]}
-                        label={skill}
-                    />
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                {home.skillGroups.map((group) => (
+                    <div key={group.title}>
+                        <h3 className="text-primary/70 font-mono text-xs tracking-widest uppercase">
+                            {group.title}
+                        </h3>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            {group.items.map((skill) => (
+                                <Skill
+                                    key={skill}
+                                    icon={techIcons[skill]}
+                                    label={skill}
+                                    size="sm"
+                                    variant="ghost"
+                                />
+                            ))}
+                        </div>
+                    </div>
                 ))}
             </div>
         </Section>

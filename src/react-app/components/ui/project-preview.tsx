@@ -35,7 +35,7 @@ export default function ProjectPreview({ project, className }: ProjectPreviewPro
                         />
                     ) : (
                         <div className="relative flex size-full items-center justify-center">
-                            <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.045)_1px,transparent_1px)] bg-size-[18px_18px]" />
+                            <div className="radial-noise absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.045)_1px,transparent_1px)] bg-size-[18px_18px]" />
                             <div className="relative flex flex-col items-center gap-3">
                                 <span className="border-border/60 text-primary/80 flex size-14 items-center justify-center border font-mono text-xl">
                                     {project.name.slice(0, 2)}

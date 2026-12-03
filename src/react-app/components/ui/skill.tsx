@@ -29,18 +29,17 @@ export const skillVariants = cva(
                 text: "",
             },
             size: {
-                "default": "gap-2.5 px-3 py-2 text-sm",
-                "lg": "gap-3 px-4 py-2.5 text-base",
-                "sm": "gap-2 px-2.5 py-1.5 text-xs",
+                default: "gap-2.5 px-3 py-2 text-sm",
+                lg: "gap-3 px-4 py-2.5 text-base",
+                sm: "gap-2 px-2.5 py-1.5 text-xs",
             },
             variant: {
-                "default":
+                default:
                     "border-border/60 bg-card/40 text-muted-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card hover:text-foreground",
-                "ghost":
-                    "border-transparent bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground",
-                "outline":
+                ghost: "border-transparent bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground",
+                outline:
                     "border-border/60 bg-transparent text-muted-foreground hover:border-primary/50 hover:text-foreground",
-                "solid": "border-transparent bg-primary/15 text-primary hover:bg-primary/25",
+                solid: "border-transparent bg-primary/15 text-primary hover:bg-primary/25",
             },
         },
     },

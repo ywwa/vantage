@@ -37,10 +37,12 @@ export default function About() {
                     {home.about.map(({ label, value }) => (
                         <div
                             key={label}
-                            className="border-border/40 flex items-baseline justify-between border-b py-3 pr-0.5 last:border-b-0"
+                            className="border-border/40 flex flex-col gap-1 border-b py-3 pr-0.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                         >
-                            <span className="text-primary/70 font-mono text-sm">{label}</span>
-                            <span className="text-muted-foreground">{value}</span>
+                            <span className="text-primary/70 shrink-0 font-mono text-sm">
+                                {label}
+                            </span>
+                            <span className="text-muted-foreground sm:text-right">{value}</span>
                         </div>
                     ))}
                 </div>

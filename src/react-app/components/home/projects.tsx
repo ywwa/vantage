@@ -14,14 +14,14 @@ export default function Projects() {
         <Section id="projects">
             <SectionHeading
                 title="Recent projects"
-                accent="things I shipped"
+                accent="the ones i can show"
             />
 
             <div className="mt-12 flex flex-col gap-14 2xl:gap-20">
                 {home.projects.map((project, i) => (
                     <article
                         key={project.name}
-                        className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
+                        className="group/article grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
                     >
                         <ProjectPreview
                             project={project}
@@ -34,7 +34,7 @@ export default function Projects() {
                                     <span className="text-primary/70 font-mono text-sm">
                                         {formatIndex(i)}
                                     </span>
-                                    <h3 className="font-heading text-foreground text-2xl font-semibold 2xl:text-3xl">
+                                    <h3 className="font-heading text-foreground group-hover/article:text-primary text-2xl font-semibold transition-colors 2xl:text-3xl">
                                         {project.name}
                                     </h3>
                                 </div>

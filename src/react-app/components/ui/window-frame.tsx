@@ -8,16 +8,23 @@ type WindowFrameProps = {
     headerClassName?: string;
     titleClassName?: string;
     bodyClassName?: string;
+    headerProps?: React.HTMLAttributes<HTMLDivElement>;
+    style?: React.CSSProperties;
     children: React.ReactNode;
 };
 
 export function WindowFrame(props: WindowFrameProps) {
     return (
-        <div className={cn("border-border bg-card w-full overflow-hidden border", props.className)}>
+        <div
+            className={cn("border-border bg-card w-full overflow-hidden border", props.className)}
+            style={props.style}
+        >
             <div
+                {...props.headerProps}
                 className={cn(
                     "border-border/60 flex items-center gap-2 border-b px-4 py-3",
                     props.headerClassName,
+                    props.headerProps?.className,
                 )}
             >
                 <span className="size-3 rounded-full bg-red-400" />

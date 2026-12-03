@@ -19,22 +19,33 @@ export type Project = {
 };
 
 type Work = { title: string; text: string };
+type SkillGroup = { title: string; items: string[] };
+
+type CurrentWork = {
+    title: string;
+    description: string;
+    points: string[];
+    stack: string[];
+    source: string;
+};
 
 type Content = {
     about: About[];
     qualities: string[];
     experience: Experience[];
     projects: Project[];
+    current: CurrentWork[];
     work: Work[];
-    skills: string[];
+    skillGroups: SkillGroup[];
 };
 
 export default {
     about: [
         { label: "location", value: "Latvia · Remote" },
-        { label: "specialization", value: "Full-stack development" },
-        { label: "languages", value: "TypeScript · Go · Python" },
-        { label: "approach", value: "Pragmatic engineering, quality first" },
+        { label: "specialization", value: "Backend & full-stack development" },
+        { label: "languages", value: "TypeScript · Go · SQL" },
+        { label: "focus", value: "APIs · data systems · infrastructure" },
+        { label: "background", value: "Writing code since age 12" },
     ],
 
     qualities: [
@@ -50,9 +61,9 @@ export default {
             location: "Remote",
             period: "2025 — 2026",
             points: [
-                "Developed and maintained backend services and internal administration tools, supporting day-to-day operations as the platform evolved.",
-                "Integrated third-party APIs and improved data exchange between internal services and external systems.",
-                "Investigated legacy code and production issues, implementing fixes to improve application stability and maintainability.",
+                "Developed and maintained backend services and internal administration tools, supporting platform operations and evolving business requirements.",
+                "Designed and integrated API-driven workflows, connecting third-party services with internal systems and improving data consistency.",
+                "Investigated legacy codebases and production issues, identifying root causes and implementing fixes to improve reliability and maintainability.",
             ],
         },
         {
@@ -61,9 +72,9 @@ export default {
             location: "L'Alcúdia, Spain",
             period: "2023",
             points: [
-                "Developed ERP features to streamline business workflows and improve operational efficiency.",
-                "Handled testing, debugging, and regression checks to maintain software quality throughout development.",
-                "Collaborated with an international team across different workflows and development practices.",
+                "Developed and extended ERP functionality to support business processes and streamline operational workflows.",
+                "Implemented and tested software changes, troubleshooting defects and performing regression checks to maintain application stability.",
+                "Collaborated with an international development team, adapting to established workflows and contributing across different areas of the application.",
             ],
         },
         {
@@ -72,9 +83,9 @@ export default {
             location: "Riga, Latvia",
             period: "2022",
             points: [
-                "Developed a functional prototype of an internal employee time-tracking application.",
-                "Enhanced internal tools and user interfaces across multiple company applications.",
-                "Integrated Google Cloud APIs to automate translation workflows and reduce manual localization effort.",
+                "Built a functional prototype of an internal employee time-tracking application, translating business requirements into working software.",
+                "Developed and improved internal tools and user interfaces across multiple company applications.",
+                "Integrated Google Cloud APIs to automate translation and localization workflows, reducing manual effort.",
             ],
         },
     ],
@@ -112,17 +123,33 @@ export default {
         {
             name: "vantage",
             tagline: "A personal portfolio",
-            description: "A personal portfolio built with React and TypeScript",
+            description:
+                "A personal portfolio built with React and TypeScript, served from the edge on Cloudflare Workers with Hono handling the worker layer.",
             images: {
                 desktop: "/projects/vantage.webp",
                 mobile: "/projects/vantage-mobile.webp",
             },
-            stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+            stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Hono", "Cloudflare Workers"],
             year: "2026",
             links: {
                 live: "https://ywwa.cc",
                 source: "https://github.com/ywwa/vantage",
             },
+        },
+    ],
+
+    current: [
+        {
+            title: "Eoka.Relay",
+            description:
+                "A unified control plane for Rust game-server organizations, bringing server operations, moderation, telemetry, and staff workflows into one platform.",
+            points: [
+                "Designing tools that bring server operations, staff workflows, moderation, and investigations into one platform.",
+                "Turning live server activity into useful monitoring, analytics, and operational insight.",
+                "Building a secure and reliable foundation for organizations managing Rust game servers.",
+            ],
+            stack: ["Go", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+            source: "Closed source",
         },
     ],
 
@@ -141,21 +168,44 @@ export default {
         },
     ],
 
-    skills: [
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "Next.js",
-        "Go",
-        "Python",
-        "Node.js",
-        "NestJS",
-        "PostgreSQL",
-        "Redis",
-        "Docker",
-        "Linux",
-        "Tailwind CSS",
-        "REST APIs",
-        "CI/CD",
+    skillGroups: [
+        {
+            title: "Languages",
+            items: ["TypeScript", "JavaScript", "Go", "PHP", "Python", "SQL", "Lua", "C#", "Java"],
+        },
+        {
+            title: "Frontend",
+            items: ["React", "Next.js", "Astro", "SolidJS", "Tailwind CSS", "TanStack"],
+        },
+        {
+            title: "Backend",
+            items: [
+                "Node.js",
+                "Hono",
+                "Chi",
+                "Gin",
+                "REST APIs",
+                "WebSockets",
+                "GORM",
+                "Drizzle ORM",
+                "API Design",
+                "Authentication & Authorization",
+            ],
+        },
+        {
+            title: "Data & Infrastructure",
+            items: [
+                "PostgreSQL",
+                "Redis",
+                "SQLite",
+                "ClickHouse",
+                "Docker",
+                "Docker Compose",
+                "Linux",
+                "Dokploy",
+                "Cloudflare",
+                "CI/CD",
+            ],
+        },
     ],
 } satisfies Content;
